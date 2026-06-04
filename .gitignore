@@ -26,6 +26,7 @@ Thumbs.db
 # Test files
 email-test/
 sms-test/
+task.md
 
 # Logs
 *.log
