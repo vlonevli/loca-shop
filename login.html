@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - LOCA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --primary: #fff;
+            --bg: #000;
+            --input-bg: #1a1a1a;
+            --border: #333;
+            --text-dim: #888;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+
+        .logo-container img {
+            height: 60px;
+            width: auto;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-method-toggle {
+            display: flex;
+            background: var(--input-bg);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: var(--border);
+            color: var(--primary);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #555;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .auth-footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: pulse 2s infinite ease-in-out;
+            color: var(--primary);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-mode">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-text">LOCA</div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="assests/icon transparent bg.PNG" alt="LOCA Logo">
+            </a>
+        </div>
+
+        <header class="auth-header">
+            <h1>Log In</h1>
+            <p>Welcome back! Please enter your details.</p>
+        </header>
+
+        <div class="auth-method-toggle">
+            <button type="button" class="toggle-btn active" id="toggle-email">Email</button>
+            <button type="button" class="toggle-btn" id="toggle-phone">Phone Number</button>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group" id="email-field">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group" id="phone-field" style="display: none;">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="+98 9xx xxx xxxx">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <button type="button" class="password-toggle" id="toggle-password">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="login-btn">Log In</button>
+        </form>
+        <div id="error-msg" class="error-message"></div>
+
+        <footer class="auth-footer">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+        </footer>
+    </div>
+
+    <script>
+        // --- PRELOADER LOGIC ---
+        (function () {
+            const hidePreloader = () => {
+                const preloader = document.getElementById('preloader');
+                if (preloader && !preloader.classList.contains('fade-out')) {
+                    preloader.classList.add('fade-out');
+                }
+            };
+
+            // Start 1s timer immediately
+            setTimeout(hidePreloader, 1000);
+
+            // Also hide if everything finishes before 1s
+            window.addEventListener('load', hidePreloader);
+            document.addEventListener('DOMContentLoaded', hidePreloader);
+        })();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- CONSTANTS ---
+            const SUPABASE_URL = "https://qppqifydhenqrovxoatf.supabase.co";
+            const SUPABASE_KEY = "sb_publishable_HqhcpqZxkBxk0LNUvFU2WQ_q8cKVBcv";
+            const ADMIN_EMAIL = "admin@loca.com";
+            const ADMIN_PASS = "admin1212";
+
+            // --- UI ELEMENTS ---
+            const toggleEmail = document.getElementById('toggle-email');
+            const togglePhone = document.getElementById('toggle-phone');
+            const emailField = document.getElementById('email-field');
+            const phoneField = document.getElementById('phone-field');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const passwordInput = document.getElementById('password');
+            const loginForm = document.getElementById('login-form');
+            const errorMsg = document.getElementById('error-msg');
+            const loginBtn = document.getElementById('login-btn');
+            const togglePassword = document.getElementById('toggle-password');
+
+            let authMethod = 'email';
+            let supabase = null;
+
+            // --- TOGGLE LOGIC (Runs independently of Supabase) ---
+            if (toggleEmail && togglePhone) {
+                toggleEmail.addEventListener('click', () => {
+                    console.log("Switching to Email");
+                    authMethod = 'email';
+                    toggleEmail.classList.add('active');
+                    togglePhone.classList.remove('active');
+                    emailField.style.display = 'block';
+                    phoneField.style.display = 'none';
+                    emailInput.required = true;
+                    phoneInput.required = false;
+                });
+
+                togglePhone.addEventListener('click', () => {
+                    console.log("Switching to Phone");
+                    authMethod = 'phone';
+                    togglePhone.classList.add('active');
+                    toggleEmail.classList.remove('active');
+                    phoneField.style.display = 'block';
+                    emailField.style.display = 'none';
+                    phoneInput.required = true;
+                    emailInput.required = false;
+                });
+            }
+
+            // --- PASSWORD TOGGLE ---
+            if (togglePassword) {
+                togglePassword.onclick = () => {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    if (type === 'text') {
+                        togglePassword.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+                    } else {
+                        togglePassword.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+                    }
+                };
+            }
+
+            // --- SUPABASE INTIALIZATION ---
+            try {
+                if (window.supabase) {
+                    const { createClient } = window.supabase;
+                    supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+                } else {
+                    console.warn("Supabase SDK not loaded.");
+                }
+            } catch (err) {
+                console.error("Supabase init failed:", err);
+            }
+
+            // --- LOGIN LOGIC ---
+            if (loginForm) {
+                loginForm.onsubmit = async (e) => {
+                    e.preventDefault();
+
+                    const email = emailInput ? emailInput.value : '';
+                    const password = passwordInput ? passwordInput.value : '';
+
+                    // 1. Admin Logic (Hardcoded)
+                    if (email === 'admin@loca.com' && password === 'admin1212') {
+                        window.location.href = 'admin.html';
+                        return;
+                    }
+
+                    // 2. Database Login (Profiles Table)
+                    if (!supabase) {
+                        alert("Login Service Unavailable (Supabase SDK missing)");
+                        return;
+                    }
+
+                    try {
+                        if (loginBtn) loginBtn.innerText = "Checking..."; // Changed mainSubmitBtn to loginBtn
+
+                        // Fetch user by Email
+                        const { data, error } = await supabase
+                            .from('profiles')
+                            .select('*')
+                            .eq('email', email)
+                            .single();
+
+                        if (error || !data) {
+                            throw new Error("User not found or DB error");
+                        }
+
+                        // Check Password (Basic Check)
+                        // Note: For production, use Hashing!
+                        if (data.password === password) {
+                            // Success
+                            console.log("Login Success:", data);
+                            // Store session/user info if needed
+                            localStorage.setItem('loca_user', JSON.stringify(data));
+                            window.location.href = 'index.html';
+                        } else {
+                            throw new Error("Incorrect Password");
+                        }
+
+                    } catch (err) {
+                        console.error("Login Error:", err);
+                        alert("Login Failed: " + err.message);
+                        if (loginBtn) loginBtn.innerText = "Log In"; // Changed mainSubmitBtn to loginBtn
+                    }
+                };
+            }
+
+            function showError(msg) {
+                if (errorMsg) {
+                    errorMsg.innerText = msg;
+                    errorMsg.style.display = 'block';
+                    setTimeout(() => errorMsg.style.display = 'none', 5000);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

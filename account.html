@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - LOCA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .settings-header {
+            margin-bottom: 2rem;
+        }
+
+        .settings-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .settings-subtitle {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .form-section {
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 4px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--text-color);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .success-message {
+            color: #44ff44;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="dark-mode">
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1 class="settings-title">Account Settings</h1>
+            <p class="settings-subtitle">Manage your profile information</p>
+        </div>
+
+        <form class="settings-form" id="settings-form">
+            <!-- Profile Information -->
+            <div class="form-section">
+                <h2 class="section-title">Profile Information</h2>
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" disabled>
+                </div>
+                <div id="profile-error" class="error-message"></div>
+                <div id="profile-success" class="success-message"></div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a href="index.html" class="btn btn-secondary"
+                        style="text-align: center; line-height: 1.5;">Cancel</a>
+                </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="form-section">
+                <h2 class="section-title">Change Password</h2>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" placeholder="Min 8 characters">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Re-enter password">
+                </div>
+                <div id="password-error" class="error-message"></div>
+                <div id="password-success" class="success-message"></div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" id="change-password-btn">Update Password</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://qppqifydhenqrovxoatf.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwcHFpZnlkaGVucXJvdnhvYXRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzQ3OTk0NzgsImV4cCI6MjA1MDM3NTQ3OH0.Qs7hxvqWkLTGmqkDHkNPqkUGJbJpVNxMrRdPWHqCQrY';
+
+        let supabase = null;
+        try {
+            const { createClient } = window.supabase;
+            supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+        } catch (e) {
+            console.error('Failed to initialize Supabase:', e);
+        }
+
+        // Check if user is logged in
+        const userDataStr = localStorage.getItem('loca_user');
+        let userData = null;
+
+        if (!userDataStr) {
+            // Not logged in, redirect to login
+            window.location.href = 'login.html';
+        } else {
+            try {
+                userData = JSON.parse(userDataStr);
+            } catch (e) {
+                console.error('Failed to parse user data:', e);
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Populate form with current data
+        if (userData) {
+            document.getElementById('first-name').value = userData.first_name || '';
+            document.getElementById('last-name').value = userData.last_name || '';
+            document.getElementById('email').value = userData.email || '';
+        }
+
+        // Handle profile update
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const errorEl = document.getElementById('profile-error');
+            const successEl = document.getElementById('profile-success');
+
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+
+            if (!supabase) {
+                errorEl.textContent = 'Database connection error';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                // Update in Supabase
+                const { error } = await supabase
+                    .from('profiles')
+                    .update({
+                        first_name: firstName,
+                        last_name: lastName
+                    })
+                    .eq('id', userData.id);
+
+                if (error) throw error;
+
+                // Update localStorage
+                userData.first_name = firstName;
+                userData.last_name = lastName;
+                localStorage.setItem('loca_user', JSON.stringify(userData));
+
+                successEl.textContent = 'Profile updated successfully!';
+                successEl.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (err) {
+                console.error('Update error:', err);
+                errorEl.textContent = 'Failed to update profile: ' + err.message;
+                errorEl.style.display = 'block';
+            }
+        });
+
+        // Handle password change
+        document.getElementById('change-password-btn').addEventListener('click', async () => {
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const errorEl = document.getElementById('password-error');
+            const successEl = document.getElementById('password-success');
+
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+
+            if (!newPassword || !confirmPassword) {
+                errorEl.textContent = 'Please fill in both password fields';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                errorEl.textContent = 'Password must be at least 8 characters';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                errorEl.textContent = 'Passwords do not match';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (!supabase) {
+                errorEl.textContent = 'Database connection error';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                // Update password in Supabase
+                const { error } = await supabase
+                    .from('profiles')
+                    .update({ password: newPassword })
+                    .eq('id', userData.id);
+
+                if (error) throw error;
+
+                successEl.textContent = 'Password updated successfully!';
+                successEl.style.display = 'block';
+
+                // Clear password fields
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+
+            } catch (err) {
+                console.error('Password update error:', err);
+                errorEl.textContent = 'Failed to update password: ' + err.message;
+                errorEl.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

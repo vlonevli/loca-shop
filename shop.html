@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - LOCA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <span class="announcement-text">SALE UPDATE: NOW UP TO 60% OFF</span>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <!-- Left Navigation -->
+        <nav class="left-nav">
+            <ul>
+                <li><a href="shop.html">SHOP <span class="chevron">⌄</span></a></li>
+                <li><a href="#">COLLECTIONS <span class="chevron">⌄</span></a></li>
+                <li><a href="#">PRESETS <span class="chevron">⌄</span></a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="#">NEWS</a></li>
+            </ul>
+        </nav>
+
+        <!-- Center Logo -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="assests/icon transparent bg.PNG" alt="Berlin" class="logo-img">
+            </a>
+        </div>
+
+        <!-- Right Utilities -->
+        <div class="right-utils">
+            <button id="theme-toggle" class="icon-btn" aria-label="Theme">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button class="icon-btn search-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>SEARCH</span>
+            </button>
+            <a href="signup.html" class="nav-link">ACCOUNT</a>
+            <a href="#" class="nav-link">IRR ($)</a>
+            <a href="#" class="nav-link">CART</a>
+        </div>
+    </header>
+
+    <main class="shop-container">
+        <!-- Shop Header -->
+        <section class="shop-header">
+            <h1 class="shop-main-title">NEW DROPS</h1>
+            <p class="shop-subtitle">
+                Stand out with our latest collection—bold designs, premium fabrics, and street-ready fits.
+                Once they're gone, they're gone. Don't miss out!
+            </p>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="filter-bar">
+            <div class="filter-left">
+                <span class="filter-label">Filter by <span class="dot">•</span></span>
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Categories <span class="chevron">⌄</span></button>
+                </div>
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Color <span class="chevron">⌄</span></button>
+                </div>
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Size <span class="chevron">⌄</span></button>
+                </div>
+            </div>
+
+            <div class="filter-right">
+                <div class="filter-dropdown">
+                    <button class="dropdown-btn">Default Sorting <span class="chevron">⌄</span></button>
+                </div>
+                <div class="layout-toggles">
+                    <button class="layout-btn" data-cols="2" aria-label="2 Columns">||</button>
+                    <button class="layout-btn active" data-cols="3" aria-label="3 Columns">|||</button>
+                    <button class="layout-btn" data-cols="4" aria-label="4 Columns">||||</button>
+                    <button class="layout-btn" data-cols="5" aria-label="5 Columns">|||||</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Collection Grid -->
+        <section class="collection-grid">
+            <!-- Product 1 -->
+            <div class="shop-product-card">
+                <div class="shop-image-wrapper img-loading-wrapper">
+                    <span class="shop-badge">NEW</span>
+                    <img src="assests/shop-hoodie-1.jpg" onerror="this.src='assests/photo-1.jpg'"
+                        alt="SHADOW DRIP Hoodie" class="shop-img">
+                </div>
+                <div class="shop-info">
+                    <h2 class="shop-product-name">Bunst hoodie</h2>
+                    <p class="shop-product-desc">
+                        A sleek, minimalist hoodie with dark tones and subtle reflective accents for an effortless
+                        street vibe.
+                    </p>
+                    <div class="shop-product-price">899,000 toman</div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="shop-product-card">
+                <div class="shop-image-wrapper img-loading-wrapper">
+                    <span class="shop-badge">NEW</span>
+                    <img src="assests/shop-hoodie-2.jpg" onerror="this.src='assests/photo-1.jpg'"
+                        alt="SHADOW DRIP Hoodie" class="shop-img">
+                </div>
+                <div class="shop-info">
+                    <h2 class="shop-product-name">Bless Club hoodie</h2>
+                    <p class="shop-product-desc">
+                        A sleek, minimalist hoodie with dark tones and subtle reflective accents for an effortless
+                        street vibe.
+                    </p>
+                    <div class="shop-product-price">899,000 toman</div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="shop-product-card">
+                <div class="shop-image-wrapper img-loading-wrapper">
+                    <img src="assests/shop-hoodie-3.jpg" onerror="this.src='assests/photo-1.jpg'"
+                        alt="SHADOW DRIP Hoodie" class="shop-img">
+                </div>
+                <div class="shop-info">
+                    <h2 class="shop-product-name">Dors ESSENTIALS</h2>
+                    <p class="shop-product-desc">
+                        A sleek, minimalist hoodie with dark tones and subtle reflective accents for an effortless
+                        street vibe.
+                    </p>
+                    <div class="shop-product-price">699,000 toman</div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="shop-product-card">
+                <div class="shop-image-wrapper img-loading-wrapper">
+                    <img src="assests/shop-hoodie-5.jpg" onerror="this.src='assests/photo-1.jpg'"
+                        alt="SHADOW DRIP Hoodie" class="shop-img">
+                </div>
+                <div class="shop-info">
+                    <h2 class="shop-product-name">Dream men top</h2>
+                    <p class="shop-product-desc">
+                        A sleek, minimalist hoodie with dark tones and subtle reflective accents for an effortless
+                        street vibe.
+                    </p>
+                    <div class="shop-product-price">699,000 toman</div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="shop-product-card">
+                <div class="shop-image-wrapper img-loading-wrapper">
+                    <img src="assests/shop-hoodie-6.jpg" onerror="this.src='assests/photo-1.jpg'"
+                        alt="SHADOW DRIP Hoodie" class="shop-img">
+                </div>
+                <div class="shop-info">
+                    <h2 class="shop-product-name">Corteiz Men's Shorts</h2>
+                    <p class="shop-product-desc">
+                        A sleek, minimalist hoodie with dark tones and subtle reflective accents for an effortless
+                        street vibe.
+                    </p>
+                    <div class="shop-product-price">699,000 toman</div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="shop-product-card">
+                <div class="shop-image-wrapper img-loading-wrapper">
+                    <img src="assests/shop-hoodie-7.jpg" onerror="this.src='assests/photo-1.jpg'"
+                        alt="SHADOW DRIP Hoodie" class="shop-img">
+                </div>
+                <div class="shop-info">
+                    <h2 class="shop-product-name">Reversible nike winter</h2>
+                    <p class="shop-product-desc">
+                        A sleek, minimalist hoodie with dark tones and subtle reflective accents for an effortless
+                        street vibe.
+                    </p>
+                    <div class="shop-product-price">699,000 toman</div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="shop-product-card">
+                <div class="shop-image-wrapper img-loading-wrapper">
+                    <img src="assests/shop-hoodie-4.jpg" onerror="this.src='assests/photo-1.jpg'"
+                        alt="SHADOW DRIP Hoodie" class="shop-img">
+                </div>
+                <div class="shop-info">
+                    <h2 class="shop-product-name">Girl pink top</h2>
+                    <p class="shop-product-desc">
+                        A sleek, minimalist hoodie with dark tones and subtle reflective accents for an effortless
+                        street vibe.
+                    </p>
+                    <div class="shop-product-price">699,000 toman</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p class="copyright">© 2025 LOCA. All Rights Reserved.</p>
+                <p class="address">Bojnurd, Talaye Sefid Complex, Ground Floor, 101</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/loca_.shop/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        });
+
+        // Layout Toggle Logic
+        const layoutBtns = document.querySelectorAll('.layout-btn');
+        const collectionGrid = document.querySelector('.collection-grid');
+
+        layoutBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                layoutBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cols = btn.getAttribute('data-cols');
+                collectionGrid.classList.remove('cols-2', 'cols-3', 'cols-4', 'cols-5');
+                collectionGrid.classList.add(`cols-${cols}`);
+            });
+        });
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            body.classList.add('dark-mode');
+        }
+
+        // Image Loading Logic
+        const handleImageLoad = () => {
+            const images = document.querySelectorAll('.img-loading-wrapper img');
+            images.forEach(img => {
+                if (img.complete) {
+                    img.parentElement.classList.add('loaded');
+                } else {
+                    img.addEventListener('load', () => {
+                        img.parentElement.classList.add('loaded');
+                    });
+                }
+            });
+        };
+
+        window.addEventListener('load', handleImageLoad);
+        document.addEventListener('DOMContentLoaded', handleImageLoad);
+    </script>
+</body>
+
+</html>

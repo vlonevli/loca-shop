@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - LOCA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --primary: #fff;
+            --bg: #000;
+            --input-bg: #1a1a1a;
+            --border: #333;
+            --text-dim: #888;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+
+        .logo-container img {
+            height: 60px;
+            width: auto;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* View Management */
+        .auth-step {
+            display: none;
+        }
+
+        .auth-step.active {
+            display: block;
+        }
+
+        /* Toggle Button */
+        .auth-method-toggle {
+            display: flex;
+            background: var(--input-bg);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: var(--border);
+            color: var(--primary);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #555;
+        }
+
+        input::placeholder {
+            color: #555;
+        }
+
+        /* OTP Input Styling */
+        .otp-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 2rem 0;
+        }
+
+        .otp-input {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: var(--input-bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .auth-footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 1.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .otp-input {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: pulse 2s infinite ease-in-out;
+            color: var(--primary);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-mode">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-text">LOCA</div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="assests/icon transparent bg.PNG" alt="LOCA Logo">
+            </a>
+        </div>
+
+        <!-- STEP 1: Registration INFO -->
+        <div id="step-info" class="auth-step active">
+            <header class="auth-header">
+                <h1>Sign Up Account</h1>
+                <p>Enter your details to get started.</p>
+            </header>
+
+            <div class="auth-method-toggle">
+                <button type="button" class="toggle-btn active" id="toggle-email">Email</button>
+                <button type="button" class="toggle-btn" id="toggle-phone">Phone Number</button>
+            </div>
+
+            <form id="signup-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="first-name" placeholder="eg. Ali" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="last-name" placeholder="eg. Rezayi" required>
+                    </div>
+                </div>
+
+                <!-- PASSWORD FIELD ADDED -->
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Min 8 characters" required>
+                </div>
+
+                <div class="form-group" id="email-field">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+                </div>
+
+                <div class="form-group" id="phone-field" style="display: none;">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+98 9xx xxx xxxx">
+                </div>
+
+
+
+                <button type="submit" class="submit-btn" id="main-submit-btn">Continue</button>
+            </form>
+            <div id="info-error" class="error-message"></div>
+        </div>
+
+        <!-- STEP 2: VERIFICATION -->
+        <div id="step-verify" class="auth-step">
+            <header class="auth-header">
+                <h1>Verify Code</h1>
+                <p>Enter the 4-digit code sent to your <span id="target-identifier">...</span></p>
+            </header>
+
+            <div class="otp-container">
+                <input type="text" maxlength="1" class="otp-input" data-index="0">
+                <input type="text" maxlength="1" class="otp-input" data-index="1">
+                <input type="text" maxlength="1" class="otp-input" data-index="2">
+                <input type="text" maxlength="1" class="otp-input" data-index="3">
+            </div>
+
+            <button type="button" class="submit-btn" id="verify-btn">Verify Account</button>
+            <p class="auth-footer"><a href="#" id="resend-code">Resend code</a> in 60s</p>
+            <div id="verify-error" class="error-message"></div>
+        </div>
+
+        <footer class="auth-footer" id="main-footer">
+            Already have an account? <a href="login.html">Log in</a>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- CONFIG ---
+            const SUPABASE_URL = "https://qppqifydhenqrovxoatf.supabase.co";
+            const SUPABASE_KEY = "sb_publishable_HqhcpqZxkBxk0LNUvFU2WQ_q8cKVBcv";
+
+            // Backend URL detection: Localhost vs Network vs Netlify
+            const hostname = window.location.hostname;
+            const IS_LOCALHOST = hostname === 'localhost' || hostname === '127.0.0.1';
+            const IS_NETWORK = hostname.startsWith('192.168.') || hostname.startsWith('10.') || hostname.startsWith('172.');
+
+            let BACKEND_URL;
+            if (IS_LOCALHOST) {
+                BACKEND_URL = 'http://localhost:3001/signup';
+            } else if (IS_NETWORK) {
+                // Use same IP as frontend for backend
+                BACKEND_URL = `http://${hostname}:3001/signup`;
+            } else {
+                // Production (Netlify)
+                BACKEND_URL = '/.netlify/functions/signup';
+            }
+
+            // --- UI ELEMENTS ---
+            const stepInfo = document.getElementById('step-info');
+            const stepVerify = document.getElementById('step-verify');
+            const signupForm = document.getElementById('signup-form');
+            const toggleEmail = document.getElementById('toggle-email');
+            const togglePhone = document.getElementById('toggle-phone');
+            const emailField = document.getElementById('email-field');
+            const phoneField = document.getElementById('phone-field');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const targetLabel = document.getElementById('target-identifier');
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const verifyBtn = document.getElementById('verify-btn');
+            const verifyError = document.getElementById('verify-error');
+            const infoError = document.getElementById('info-error');
+            const firstNameInput = document.getElementById('first-name');
+            const lastNameInput = document.getElementById('last-name');
+            const mainSubmitBtn = document.getElementById('main-submit-btn');
+            const mainFooter = document.getElementById('main-footer');
+
+            // --- STATE ---
+            let authMethod = 'email';
+            let supabaseClient = null;
+            let currentHash = null; // Store hash from backend
+
+            // --- TOGGLE LOGIC ---
+            if (toggleEmail && togglePhone) {
+                toggleEmail.addEventListener('click', () => {
+                    authMethod = 'email';
+                    toggleEmail.classList.add('active');
+                    togglePhone.classList.remove('active');
+                    emailField.style.display = 'block';
+                    phoneField.style.display = 'none';
+                    if (emailInput) emailInput.required = true;
+                    if (phoneInput) phoneInput.required = false;
+                });
+
+                togglePhone.addEventListener('click', () => {
+                    authMethod = 'phone';
+                    togglePhone.classList.add('active');
+                    toggleEmail.classList.remove('active');
+                    phoneField.style.display = 'block';
+                    emailField.style.display = 'none';
+                    if (phoneInput) phoneInput.required = true;
+                    if (emailInput) emailInput.required = false;
+                });
+            }
+
+            // --- PRELOADER ---
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                setTimeout(() => preloader.classList.add('fade-out'), 1000);
+            }
+
+            // --- OTP INPUTS ---
+            otpInputs.forEach((input, idx) => {
+                input.oninput = (e) => {
+                    if (e.target.value.length === 1 && idx < otpInputs.length - 1) {
+                        otpInputs[idx + 1].focus();
+                    }
+                };
+                input.onkeydown = (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+                        otpInputs[idx - 1].focus();
+                    }
+                };
+            });
+
+            // --- SUPABASE INIT ---
+            try {
+                if (window.supabase) {
+                    const { createClient } = window.supabase;
+                    supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+                }
+            } catch (err) { console.error(err); }
+
+            // --- STEP 1: SEND CODE (CUSTOM BACKEND) ---
+            if (signupForm) {
+                signupForm.onsubmit = async (e) => {
+                    e.preventDefault();
+
+                    const email = emailInput ? emailInput.value : '';
+                    const firstName = firstNameInput ? firstNameInput.value : '';
+
+                    if (authMethod === 'phone') {
+                        showError(infoError, "Phone signup not supported yet.");
+                        return;
+                    }
+                    if (!email) {
+                        showError(infoError, "Please enter email.");
+                        return;
+                    }
+
+                    try {
+                        if (mainSubmitBtn) mainSubmitBtn.innerText = "Sending Code...";
+
+                        // Call Backend to Send Email
+                        const resp = await fetch(`${BACKEND_URL}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                type: 'send-code', // For Netlify
+                                email, firstName
+                            })
+                        });
+
+                        // Handle LOCAL vs NETLIFY path differences automatically if not mapped
+                        // If local, `BACKEND_URL` is root. If Netlify, it's function.
+                        // NOTE: server.js uses /send-code, netlify uses same function with 'type'.
+                        // To make it compatible, server.js routes should match or client logic adapts.
+                        // Assuming user runs local server.js which HAS /send-code route.
+
+                        const data = await resp.json();
+                        if (data.error) throw new Error(data.error);
+
+                        currentHash = data.hash; // Save hash for verification
+
+                        if (targetLabel) targetLabel.innerText = email;
+                        stepInfo.classList.remove('active');
+                        stepVerify.classList.add('active');
+                        if (mainFooter) mainFooter.style.display = 'none';
+
+                    } catch (err) {
+                        console.error(err);
+                        showError(infoError, "Failed to send code: " + err.message);
+                        if (mainSubmitBtn) mainSubmitBtn.innerText = "Continue";
+                    }
+                };
+            }
+
+            // --- STEP 2: VERIFY CODE & SUBSCRIBE & INSERT DB & PASSWORD ---
+            if (verifyBtn) {
+                verifyBtn.onclick = async () => {
+                    const token = Array.from(otpInputs).map(i => i.value).join('');
+                    const email = emailInput ? emailInput.value : '';
+                    const firstName = firstNameInput ? firstNameInput.value : '';
+                    const lastName = lastNameInput ? lastNameInput.value : '';
+                    const password = document.getElementById('password') ? document.getElementById('password').value : ''; // Get Password
+
+                    if (token.length < 4) {
+                        showError(verifyError, "Enter full code.");
+                        return;
+                    }
+
+                    try {
+                        verifyBtn.innerText = "Verifying...";
+
+                        // 1. Verify with Backend
+                        const resp = await fetch(`${BACKEND_URL}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                type: 'verify-code',
+                                email, code: token, hash: currentHash,
+                                firstName, lastName
+                            })
+                        });
+
+                        const verifyData = await resp.json();
+                        if (verifyData.error) throw new Error(verifyData.error);
+
+                        // 2. Insert into Supabase Profiles (Directly) include Password
+                        if (supabaseClient) {
+                            console.log("Inserting into Supabase...");
+                            const { error: dbError } = await supabaseClient
+                                .from('profiles')
+                                .insert([{
+                                    first_name: firstName,
+                                    last_name: lastName,
+                                    email: email,
+                                    password: password, // Save Password
+                                    is_verified: true,
+                                    verification_method: 'email'
+                                }]);
+
+                            if (dbError) {
+                                console.error("DB Insert Warning:", dbError);
+                                alert("DB Error: " + dbError.message + "\nDid you run SQL?");
+                            }
+                        } else {
+                            alert("Supabase SDK not loaded. Profile NOT saved.");
+                        }
+
+                        // Success
+                        window.location.href = "index.html";
+
+                    } catch (err) {
+                        console.error(err);
+                        showError(verifyError, err.message);
+                        verifyBtn.innerText = "Verify Account";
+                    }
+                };
+            }
+
+            function showError(el, msg) {
+                if (el) {
+                    el.innerText = msg;
+                    el.style.display = 'block';
+                    setTimeout(() => el.style.display = 'none', 5000);
+                } else {
+                    alert(msg);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <span class="announcement-text">SALE UPDATE: NOW UP TO 60% OFF</span>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <!-- Left Navigation -->
+        <nav class="left-nav">
+            <ul>
+                <li><a href="shop.html">SHOP <span class="chevron">⌄</span></a></li>
+                <li><a href="#">COLLECTIONS <span class="chevron">⌄</span></a></li>
+                <li><a href="#">PRESETS <span class="chevron">⌄</span></a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="#">NEWS</a></li>
+            </ul>
+        </nav>
+
+        <!-- Center Logo -->
+        <div class="logo">
+            <!-- Placeholder for user's logo icon -->
+            <a href="index.html">
+                <img src="assests/icon transparent bg.PNG" alt="Berlin" class="logo-img">
+            </a>
+        </div>
+
+        <!-- Right Utilities -->
+        <div class="right-utils">
+            <button id="theme-toggle" class="icon-btn" aria-label="Theme">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button class="icon-btn search-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>SEARCH</span>
+            </button>
+            <!-- Account Dropdown -->
+            <div class="account-dropdown" id="account-dropdown">
+                <button class="nav-link account-btn" id="account-btn">ACCOUNT</button>
+                <div class="dropdown-menu" id="dropdown-menu">
+                    <div class="dropdown-header" id="user-name">Guest</div>
+                    <a href="account.html" class="dropdown-item">Settings</a>
+                    <a href="#" class="dropdown-item" id="logout-btn">Logout</a>
+                </div>
+            </div>
+            <a href="shop.html" class="nav-link">IRR ($)</a>
+            <a href="shop.html" class="nav-link">CART</a>
+        </div>
+    </header>
+
+    <!-- Hero Section (Placeholder to visualize header context) -->
+    <main>
+        <section class="hero-banner">
+            <div class="hero-content">
+                <span id="greeting-msg"></span>
+                <h1 id="dynamic-hero-title" class="hero-title"></h1>
+                <p id="dynamic-hero-subtitle" class="hero-subtitle"></p>
+                <a href="shop.html" class="hero-btn">SHOP ALL </a>
+            </div>
+        </section>
+
+        <!-- Best Sellers Section -->
+        <section class="best-sellers-section">
+            <div class="section-header">
+                <h2 class="section-title">COMFORT EVERY DAY</h2>
+                <a href="shop.html" class="section-link">SHOP BEST SELLERS</a>
+            </div>
+
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image-wrapper img-loading-wrapper">
+                        <img src="assests/photo-2.jpg" onerror="this.src='assests/photo-1.jpg'" alt="Heavyweight S/S T"
+                            class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <div class="color-swatches">
+                            <span class="swatch" style="background-color: #3d3c36;"></span> <!-- Brown -->
+                            <span class="swatch" style="background-color: #F5F5DC;"></span> <!-- Beige -->
+                            <span class="swatch" style="background-color: #45615a;"></span> <!-- Navy -->
+                        </div>
+                        <div class="product-cat">Cortiez fit shirt</div>
+                        <div class="product-name">Black Cortiez fit shirt</div>
+                        <div class="product-price">799,000 toman</div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-wrapper img-loading-wrapper">
+                        <span class="badge">Sale</span>
+                        <img src="assests/photo-3.jpg" onerror="this.src='assests/photo-1.jpg'" alt="Cargo Pant"
+                            class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <div class="color-swatches">
+                            <span class="swatch" style="background-color: #000000;"></span> <!-- Black -->
+                            <span class="swatch" style="background-color: #ffffff;"></span> <!-- Green -->
+                            <span class="swatch" style="background-color: #808080;"></span> <!-- Grey -->
+                        </div>
+                        <div class="product-cat">Men top</div>
+                        <div class="product-name">White men top</div>
+                        <div class="product-price"><span class="sale-price">399,000 toman</span> <span
+                                class="old-price">699,000</span></div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image-wrapper img-loading-wrapper">
+                        <img src="assests/photo-4.jpg" onerror="this.src='assests/photo-1.jpg'" alt="Custom Hoodie"
+                            class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <div class="color-swatches">
+                            <span class="swatch" style="background-color: #333333;"></span> <!-- Dark Grey -->
+                            <span class="swatch" style="background-color: #000000;"></span> <!-- Black -->
+                            <span class="swatch" style="background-color: #b6768e;"></span> <!-- Purple -->
+                        </div>
+                        <div class="product-cat">Pink top</div>
+                        <div class="product-name">Girl top</div>
+                        <div class="product-price">699,000 toman</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Banner -->
+        <section class="promo-banner">
+            <div class="promo-image-container img-loading-wrapper">
+                <img src="assests/photo-5.jpg" onerror="this.src='assests/photo-1.jpg'" alt="Carefree Classics"
+                    class="promo-img">
+                <div class="promo-overlay"></div>
+            </div>
+            <div class="promo-content">
+                <div class="promo-label">CATEGORIES</div>
+                <h2 class="promo-title">CAREFREE CLASSICS</h2>
+                <div class="promo-text">EVERYDAY ESSENTIALS</div>
+                <div class="promo-text-sub">MELLOW OUTFITS</div>
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section class="new-arrivals-section">
+            <div class="section-header">
+                <h2 class="section-title">CHECK OUT OUR NEW ITEMS</h2>
+                <a href="shop.html" class="section-link">SHOP NEW ARRIVALS</a>
+            </div>
+
+            <div class="split-grid">
+                <!-- Left Large Item -->
+                <div class="split-item large-item img-loading-wrapper">
+                    <img src="assests/photo-6.jpg" onerror="this.src='assests/photo-1.jpg'" alt="New Item Left"
+                        class="split-img">
+                    <button class="icon-toggle-btn" aria-label="Add to Cart">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Right Large Item -->
+                <div class="split-item large-item img-loading-wrapper">
+                    <img src="assests/photo-7.jpg" onerror="this.src='assests/photo-1.jpg'" alt="New Item Right"
+                        class="split-img">
+                    <button class="icon-toggle-btn" aria-label="Add to Cart">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bottom-hero-image"
+            style="position: relative; width: 100%; padding-top: 56.25%; overflow: hidden; margin-top: 4px;">
+            <div class="img-loading-wrapper" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                <img src="assests/photo-1.jpg" alt="Bottom Hero Image"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                <div
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.2);">
+                </div>
+            </div>
+            <div class="bottom-hero-content"
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; text-align: center; color: #ffffff; width: 90%; max-width: 800px; display: flex; flex-direction: column; align-items: center;">
+                <h2 class="bottom-hero-title">
+                    EASY-TO-WEAR STYLES FOR DAILY COMFORT</h2>
+                <p class="bottom-hero-subtitle">
+                    Designed for effortless dressing, our casual wear keeps you comfortable all day long.</p>
+                <a href="shop.html" class="glass-btn bottom-glass-btn">SHOP
+                    ALL </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p class="copyright">© 2025 LOCA. All Rights Reserved.</p>
+                <p class="address">Bojnurd, Talaye Sefid Complex, Ground Floor, 101</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/loca_.shop/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        });
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            body.classList.add('dark-mode');
+        }
+
+        // Image Loading Logic
+        const handleImageLoad = () => {
+            const images = document.querySelectorAll('.img-loading-wrapper img');
+            images.forEach(img => {
+                if (img.complete) {
+                    img.parentElement.classList.add('loaded');
+                } else {
+                    img.addEventListener('load', () => {
+                        img.parentElement.classList.add('loaded');
+                    });
+                }
+            });
+        };
+
+        window.addEventListener('load', handleImageLoad);
+        document.addEventListener('DOMContentLoaded', handleImageLoad);
+
+        // Account Dropdown & Session Management
+        document.addEventListener('DOMContentLoaded', () => {
+            const accountBtn = document.getElementById('account-btn');
+            const dropdownMenu = document.getElementById('dropdown-menu');
+            const userNameEl = document.getElementById('user-name');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            // Dynamic Greeting Logic
+            const greetingEl = document.getElementById('greeting-msg');
+            if (greetingEl) {
+                const currentHour = new Date().getHours();
+                let greeting = '';
+
+                if (currentHour >= 5 && currentHour < 12) {
+                    greeting = 'Good morning';
+                } else if (currentHour >= 12 && currentHour < 17) {
+                    greeting = 'Good afternoon';
+                } else if (currentHour >= 17 && currentHour < 21) {
+                    greeting = 'Good evening';
+                } else if (currentHour >= 21 || currentHour < 5) {
+                    if (currentHour >= 0 && currentHour < 5) {
+                        greeting = 'Late night shopping?';
+                    } else {
+                        greeting = 'Good night';
+                    }
+                }
+
+                greetingEl.textContent = greeting;
+            }
+
+            // Dynamic Hero Title Logic
+            const heroTitleEl = document.getElementById('dynamic-hero-title');
+            if (heroTitleEl) {
+                const titles = [
+                    "WELCOME TO LOCA",
+                    "DISCOVER LOCA",
+                    "STEP INTO LOCA",
+                    "THIS IS LOCA",
+                ];
+
+                // Select a random title from the array
+                const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+                heroTitleEl.textContent = randomTitle;
+            }
+
+            // Dynamic Hero Subtitle Logic
+            const heroSubtitleEl = document.getElementById('dynamic-hero-subtitle');
+            if (heroSubtitleEl) {
+                const subtitles = [
+                    "Not basic. Never average.",
+                    "Made to be seen",
+                    "Confidence, in every layer",
+                    "More than clothes. It's you.",
+                    "This is your ego",
+                    "YOUR NEW FAVORITE BRAND",
+                    "FIND YOUR STYLE HERE",
+                    "ELEVATE YOUR STYLE",
+                    "WEAR THE DIFFERENCE",
+                    "DESIGNED TO STAND OUT",
+                    "NOT JUST CLOTHING. IDENTITY.",
+                    "MAKE EVERY DAY ICONIC",
+                    "CREATED FOR THE MODERN YOU",
+                    "OWN THE STREET",
+                    "WEAR WHAT MATTERS",
+                    "STYLE WITHOUT LIMITS",
+                    "MADE FOR REAL LIFE",
+                    "EVERYDAY. BUT BETTER.",
+                    "BUILT FOR CONFIDENCE"
+                ];
+
+                const randomSubtitle = subtitles[Math.floor(Math.random() * subtitles.length)];
+                heroSubtitleEl.textContent = randomSubtitle;
+            }
+
+            // Check if user is logged in
+            const userDataStr = localStorage.getItem('loca_user');
+            let userData = null;
+
+            if (userDataStr) {
+                try {
+                    userData = JSON.parse(userDataStr);
+                } catch (e) {
+                    console.error('Failed to parse user data:', e);
+                    localStorage.removeItem('loca_user');
+                }
+            }
+
+            // Update UI based on login status
+            if (userData && userData.first_name) {
+                // User is logged in
+                const fullName = `${userData.first_name} ${userData.last_name || ''}`.trim();
+                userNameEl.textContent = fullName;
+
+                // Toggle dropdown on click
+                accountBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdownMenu.classList.toggle('show');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', () => {
+                    dropdownMenu.classList.remove('show');
+                });
+
+                // Prevent dropdown from closing when clicking inside
+                dropdownMenu.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                });
+
+                // Logout functionality
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('loca_user');
+                    window.location.reload();
+                });
+
+            } else {
+                // User is NOT logged in - redirect to signup on click
+                accountBtn.addEventListener('click', () => {
+                    window.location.href = 'signup.html';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
